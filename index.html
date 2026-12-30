@@ -60,6 +60,12 @@ nav .btn{min-height:44px;padding:6px 22px;background:var(--blue);color:#fff}nav 
 .values p{margin-top:8px}
 .contact{background:var(--gold);padding:clamp(64px,8vw,120px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 72px}
 .contact p{margin-top:18px;max-width:40ch}
+.donate{background:var(--blue);color:#fff;padding:clamp(64px,8vw,120px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 72px;align-items:start}
+.donate p{margin-top:18px;max-width:56ch}.donate dl{margin:0}.donate dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:4px 24px;align-items:center;padding:10px 0;border-top:1px solid #ffffff55}
+.donate dt{font-size:16px}.donate dd{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;font-size:clamp(19px,1.9vw,25px);font-weight:600}
+.donate button{min-height:44px;padding:6px 20px;border:1px solid #fff;border-radius:99px;background:none;color:#fff;font:500 15px Geologica,"Segoe UI",Arial,sans-serif;cursor:pointer}.donate button:hover{background:#fff;color:var(--blue)}
+
+.doc{padding:clamp(48px,6vw,88px) var(--pad)}.doc>*{max-width:70ch}.doc h1{font-size:clamp(36px,4.4vw,56px)}.doc h2{font-size:26px;letter-spacing:-.02em;margin-top:40px}.doc p,.doc ul{margin-top:12px}.doc ul{list-style:disc;padding-left:22px}
 .contact form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;background:#fff;border-radius:12px;padding:clamp(22px,3vw,40px)}
 .contact form p{margin-top:16px}.wide{grid-column:1/-1}.hp{position:absolute;left:-9999px}
 label{display:grid;gap:8px;font-weight:600;font-size:16px}
@@ -83,16 +89,16 @@ footer address{font-style:normal;margin:6px 0 10px}
 @media(max-width:860px){
 .hero{flex-direction:column;align-items:stretch;padding:52px var(--pad) 0;min-height:0}.hero>div{width:auto;max-width:600px}
 .hero>img{order:2;flex:none;position:static;width:calc(100% + 2*var(--pad));max-width:none;height:300px;margin:36px calc(-1*var(--pad)) 0;object-position:70% center}
-.story,.facts,.pair,.events,.contact,footer>div{grid-template-columns:minmax(0,1fr)}.facts{gap:40px}
+.story,.facts,.pair,.events,.donate,.contact,footer>div{grid-template-columns:minmax(0,1fr)}.facts{gap:40px}
 .pair>img{min-height:0;height:min(80vw,440px)}.pair.flip>img{order:0}.pair>div,.pair.flip>div{padding:48px var(--pad) 64px;justify-self:start}
 .values ul,.news ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.news ul,.contact form{grid-template-columns:minmax(0,1fr)}nav a:not(.btn){display:none}.values ul{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:560px){.donate dl div{grid-template-columns:minmax(0,1fr)}.news ul,.contact form{grid-template-columns:minmax(0,1fr)}nav a:not(.btn){display:none}.values ul{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><img src="logo.png" width="1100" height="310" alt="Ukrainian Rotary Impact Club of Rutland"><nav aria-label="Main"><a href="#work">What we do</a><a href="#news">News</a><a class="btn" href="#contact">Contact us</a></nav></header>
+<header><img src="logo.png" width="1100" height="310" alt="Ukrainian Rotary Impact Club of Rutland"><nav aria-label="Main"><a href="#work">What we do</a><a href="#news">News</a><a href="#donate">Donate</a><a class="btn" href="#contact">Contact us</a></nav></header>
 <main id="main">
 <section class="hero"><img src="hero.svg" alt=""><div><h1>From Rutland, with Ukraine</h1><p>We are Ukrainians in the UK, working together as a Rotary club. We send practical help to Ukraine and give back to the community that welcomed us.</p><div class="row"><a class="btn" href="#contact">Get in touch</a><a href="https://www.facebook.com/profile.php?id=61568504140083">Follow us on Facebook</a></div></div></section>
 <section class="story"><img src="club.jpg" width="1362" height="826" alt="Club members and guests at the second anniversary celebration in Uppingham"><div><h2>One wonderful community</h2><p>Our story began in 2022 with a small Ukrainian children’s club at Oakham Fire Station. In November 2024 we founded our Rotary club, with a simple wish: to give something back to the community that welcomed us, and to keep supporting those in need in Ukraine.</p><p>We are volunteers. We work alongside our mother club, the Rotary Club of Rutland, and many local organisations and friends.</p></div></section>
@@ -105,19 +111,36 @@ footer address{font-style:normal;margin:6px 0 10px}
 <section class="news" id="news"><div class="top"><h2>Latest news</h2><a href="https://www.facebook.com/profile.php?id=61568504140083">See more on Facebook</a></div><ul><li><img src="news-charter-night.jpg" alt="Five singers in embroidered Ukrainian blouses performing on stage" width="712" height="820" loading="lazy"><p class="date">14 November 2026</p><h3>Our second anniversary</h3><p>We celebrated Charter Night at Uppingham Town Hall with Ukrainian food, music and dancing. The Lord-Lieutenant and the High Sheriff of Rutland joined us.</p></li><li><img src="news-foodbank.jpg" alt="Two people beside crates of hot chocolate, biscuits and food at the food bank" width="712" height="820" loading="lazy"><p class="date">November 2026</p><h3>Christmas support for Rutland Foodbank</h3><p>We gave food and treats for local families to the Rutland Foodbank Christmas appeal.</p></li><li><img src="news-independence-day.jpg" alt="A crowd holding a very large Ukrainian flag in Peterborough" width="712" height="820" loading="lazy"><p class="date">30 August 2026</p><h3>Ukraine’s Independence Day</h3><p>We joined the Ukrainian community in Peterborough to celebrate our home, culture and language.</p></li><li><img src="news-equipment.jpg" alt="Two volunteers with a row of walking frames" width="712" height="820" loading="lazy"><p class="date">July 2026</p><h3>Preparing equipment for Ukraine</h3><p>Children and adults worked side by side to sort, clean and prepare wheelchairs, crutches and other mobility equipment.</p></li></ul></section>
 <div class="ribbon"></div>
 <section class="values" id="values"><h2>In unity, strength</h2><ul><li><h3>Teamwork</h3><p>We work together as a team.</p></li><li><h3>Mutual help</h3><p>We support one another, with respect.</p></li><li><h3>Diversity</h3><p>We value difference and treat everyone equally.</p></li><li><h3>Real impact</h3><p>We commit to work that makes a difference.</p></li></ul></section>
-<section class="contact" id="contact"><div><h2>Get in touch</h2><p>Do you have an unused wheelchair, hoist or crutches? They can be repaired and sent to people who need them. Write to us to donate, to volunteer or to hear about our next event.</p><p>You can also email us:<br><a href="mailto:office@uarotaryinuk.org">office@uarotaryinuk.org</a><br><a href="mailto:uarotaryinuk@gmail.com">uarotaryinuk@gmail.com</a></p></div>
-<form action="https://formsubmit.co/uarotaryinuk@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="New enquiry from uarotaryinuk.org"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://uarotaryinuk.org/thank-you.html"><input class="hp" type="text" name="_honey" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<section class="donate" id="donate"><div><h2>Support our work</h2><p>You can donate any amount by bank transfer. Your gift goes to the Rotary Club of Rutland Trust Fund, registered charity 1038138. Please use the reference so that it reaches our Ukraine projects.</p></div>
+<div><dl><div><dt>Account name</dt><dd>Rotary Club of Rutland Trust Fund</dd></div><div><dt>Sort code</dt><dd>40-35-21</dd></div><div><dt>Account number</dt><dd>71404954</dd></div><div><dt>Reference</dt><dd>Ukraine</dd></div></dl></div></section>
+<section class="contact" id="contact"><div><h2>Get in touch</h2><p>Do you have an unused wheelchair, hoist or crutches? They can be repaired and sent to people who need them. Write to us to donate, to volunteer or to hear about our next event.</p><p>You can also email us directly:<br><a href="mailto:uarotaryinuk@gmail.com">uarotaryinuk@gmail.com</a></p></div>
+<form id="enquiry" action="mailto:uarotaryinuk@gmail.com" method="post" enctype="text/plain">
 <label for="f-name">Your name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
 <label for="f-email">Your email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
 <label class="wide" for="f-topic">What is it about?<select id="f-topic" name="topic"><option>Donating mobility equipment</option><option>Volunteering or joining the club</option><option>Events</option><option>Something else</option></select></label>
 <label class="wide" for="f-message">Your message<textarea id="f-message" name="message" rows="5" required></textarea></label>
-<div class="wide"><button class="btn" type="submit">Send enquiry</button><p class="note">We use your details only to reply to you. Your message reaches us through <a href="https://formsubmit.co">FormSubmit</a>, an outside form service.</p></div>
+<div class="wide"><button class="btn" type="submit">Continue in your email app</button><p class="note">This opens a ready-made email to us, for you to check and send. See our <a href="privacy.html">privacy policy</a>.</p></div>
 </form></section>
 </main>
 <footer><div><section><h2>Affiliation</h2><p>The Ukrainian Rotary Impact Club of Rutland operates as an impact club under the umbrella of the Rutland Rotary Club, using the Rotary Club of Rutland Trust Fund for administrative, financial and legal registration purposes. The domain uarotaryinuk.org is used exclusively by the Ukrainian Rotary Impact Club of Rutland.</p></section>
 <section><h2>Registered charity 1038138</h2><p>Rotary Club of Rutland Trust Fund</p><address>Robin's Round, 14 Summerfield, Oakham, LE15&nbsp;6PZ</address></section>
-<section><h2>Links</h2><ul><li><a href="https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/1038138">Charity Commission record</a></li><li><a href="https://rotary-ribi.org/districts/page.php?PgID=961149&amp;DistrictNo=1070">Rotary District 1070</a></li><li><a href="https://www.facebook.com/profile.php?id=61568504140083">Facebook</a></li></ul></section></div>
+<section><h2>Links</h2><ul><li><a href="https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/1038138">Charity Commission record</a></li><li><a href="https://rotary-ribi.org/districts/page.php?PgID=961149&amp;DistrictNo=1070">Rotary District 1070</a></li><li><a href="https://www.facebook.com/profile.php?id=61568504140083">Facebook</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></section></div>
 <p class="copy">© 2026 Ukrainian Rotary Impact Club of Rutland. All rights reserved.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+$('enquiry').addEventListener('submit',e=>{
+  e.preventDefault();
+  const body=$('f-message').value+'\n\n'+$('f-name').value+'\n'+$('f-email').value;
+  location.href='mailto:uarotaryinuk@gmail.com?subject='+encodeURIComponent('Website enquiry: '+$('f-topic').value)+'&body='+encodeURIComponent(body);
+});
+for(const d of document.querySelectorAll('.donate dd')){
+  const text=d.textContent,b=document.createElement('button');
+  b.type='button';b.textContent='Copy';b.setAttribute('aria-label','Copy '+text);
+  b.onclick=()=>navigator.clipboard.writeText(text).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1800)},()=>{b.textContent='Select and copy'});
+  d.append(b);
+}
+}
+</script>
 </body>
 </html>
