@@ -72,6 +72,7 @@ label{display:grid;gap:8px;font-weight:600;font-size:16px}
 input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #7d8ba6;border-radius:8px;background:#fff;color:var(--ink);font:350 16px/1.5 Geologica,"Segoe UI",Arial,sans-serif}
 textarea{resize:vertical}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #4cb8ea;outline-offset:1px;border-color:var(--blue)}
 button.btn{border:0;font:600 17px Geologica,"Segoe UI",Arial,sans-serif;cursor:pointer;background:var(--blue);color:#fff}button.btn:hover{background:var(--deep)}
+#f-status{font-weight:600;max-width:none}#f-status:empty{display:none}button:disabled{opacity:.6;cursor:wait}
 .contact .note{font-size:14px;max-width:56ch}
 .story{padding:clamp(56px,7vw,104px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:center}
 .story img{width:100%;height:auto;border-radius:12px}.story p{margin-top:20px;max-width:52ch}
@@ -114,12 +115,13 @@ footer address{font-style:normal;margin:6px 0 10px}
 <section class="donate" id="donate"><div><h2>Support our work</h2><p>You can donate any amount by bank transfer. Your gift goes to the Rotary Club of Rutland Trust Fund, registered charity 1038138. Please use the reference so that it reaches our Ukraine projects.</p></div>
 <div><dl><div><dt>Account name</dt><dd>Rotary Club of Rutland Trust Fund</dd></div><div><dt>Sort code</dt><dd>40-35-21</dd></div><div><dt>Account number</dt><dd>71404954</dd></div><div><dt>Reference</dt><dd>Ukraine</dd></div></dl></div></section>
 <section class="contact" id="contact"><div><h2>Get in touch</h2><p>Do you have an unused wheelchair, hoist or crutches? They can be repaired and sent to people who need them. Write to us to donate, to volunteer or to hear about our next event.</p><p>You can also email us directly:<br><a href="mailto:uarotaryinuk@gmail.com">uarotaryinuk@gmail.com</a></p></div>
-<form id="enquiry" action="mailto:uarotaryinuk@gmail.com" method="post" enctype="text/plain">
+<form id="enquiry" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="c54aaae7-654e-4799-bd2a-fe947764cb94"><input type="hidden" name="subject" value="Website enquiry"><input type="hidden" name="from_name" value="Rotary club website"><input class="hp" type="checkbox" name="botcheck" id="f-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="f-name">Your name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
 <label for="f-email">Your email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
 <label class="wide" for="f-topic">What is it about?<select id="f-topic" name="topic"><option>Donating mobility equipment</option><option>Volunteering or joining the club</option><option>Events</option><option>Something else</option></select></label>
 <label class="wide" for="f-message">Your message<textarea id="f-message" name="message" rows="5" required></textarea></label>
-<div class="wide"><button class="btn" type="submit">Continue in your email app</button><p class="note">This opens a ready-made email to us, for you to check and send. See our <a href="privacy.html">privacy policy</a>.</p></div>
+<div class="wide"><button class="btn" type="submit">Send enquiry</button><p id="f-status" role="status"></p><p class="note">We use your details only to deal with your enquiry. See our <a href="privacy.html">privacy policy</a>.</p></div>
 </form></section>
 </main>
 <footer><div><section><h2>Affiliation</h2><p>The Ukrainian Rotary Impact Club of Rutland operates as an impact club under the umbrella of the Rutland Rotary Club, using the Rotary Club of Rutland Trust Fund for administrative, financial and legal registration purposes. The domain uarotaryinuk.org is used exclusively by the Ukrainian Rotary Impact Club of Rutland.</p></section>
@@ -129,10 +131,21 @@ footer address{font-style:normal;margin:6px 0 10px}
 <script>
 {
 const $=i=>document.getElementById(i);
-$('enquiry').addEventListener('submit',e=>{
+$('enquiry').addEventListener('submit',async e=>{
   e.preventDefault();
-  const body=$('f-message').value+'\n\n'+$('f-name').value+'\n'+$('f-email').value;
-  location.href='mailto:uarotaryinuk@gmail.com?subject='+encodeURIComponent('Website enquiry: '+$('f-topic').value)+'&body='+encodeURIComponent(body);
+  const form=e.target,button=form.querySelector('button'),status=$('f-status');
+  const data=new FormData(form);
+  data.set('subject','Website enquiry: '+$('f-topic').value);
+  button.disabled=true;status.textContent='Sending your message.';
+  try{
+    const reply=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:data});
+    const result=await reply.json();
+    if(!reply.ok||!result.success)throw 0;
+    form.reset();status.textContent='Thank you. Your message has been sent, and we will reply by email.';
+  }catch{
+    status.textContent='Your message was not sent. Please try again, or email us at uarotaryinuk@gmail.com.';
+  }
+  button.disabled=false;
 });
 for(const d of document.querySelectorAll('.donate dd')){
   const text=d.textContent,b=document.createElement('button');
