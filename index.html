@@ -1,263 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ukrainian Rotary Impact Club of Rutland</title>
-    <!-- Подключаем фавикон -->
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <style>
-        :root {
-            --primary: #1e3a8a; /* Глубокий синий */
-            --accent-blue: #3b82f6;
-            --accent-yellow: #f59e0b; /* Теплый желтый */
-            --text-main: #1f2937;
-            --text-muted: #4b5563;
-            --border-color: #e5e7eb;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukrainian Rotary Impact Club of Rutland</title>
+<meta name="description" content="Ukrainians in Rutland sending mobility equipment to Ukraine, supporting an orphanage there, and giving back to the local community in the UK.">
+<link rel="canonical" href="https://uarotaryinuk.org/">
+<link rel="icon" href="favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uarotaryinuk.org/">
+<meta property="og:title" content="Ukrainian Rotary Impact Club of Rutland">
+<meta property="og:description" content="Ukrainians in Rutland sending mobility equipment to Ukraine, supporting an orphanage there, and giving back to the local community in the UK.">
+<meta property="og:image" content="https://uarotaryinuk.org/share.png">
+<style>
+@font-face{font-family:Geologica;src:url(geologica.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--blue:#17458f;--deep:#0d2d63;--gold:#f7b21b;--ink:#13213c;--pad:max(5vw,18px,calc(50vw - 660px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:350 17px/1.65 Geologica,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,76px)}
+h2{font-size:clamp(32px,4vw,56px)}
+h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid #4cb8ea;outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:#fff;padding:10px;z-index:9}
+header{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding:14px var(--pad)}
+header img{width:clamp(168px,17vw,218px);height:auto}
+nav{display:flex;align-items:center;gap:30px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;font-size:16px}
+nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 28px;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:#ffc94f;text-decoration:none}
+nav .btn{min-height:44px;padding:6px 22px;background:var(--blue);color:#fff}nav .btn:hover{background:var(--deep)}
+.hero{position:relative;overflow:hidden;background:var(--blue);color:#fff;display:flex;align-items:center;min-height:min(780px,calc(100vh - 88px));padding:72px var(--pad)}
+.hero>img{position:absolute;right:0;top:0;height:100%;width:60%;object-fit:cover;object-position:right center}
+.hero>div{position:relative;width:min(48%,620px)}
+.hero p{margin:26px 0 34px;font-size:clamp(17px,1.4vw,20px);max-width:44ch}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.row a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.facts{padding:clamp(56px,7vw,104px) var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.facts li{display:flex;flex-direction:column;gap:14px}
+.facts strong{font-size:clamp(56px,7.6vw,112px);line-height:.95;font-weight:600;letter-spacing:-.05em;color:var(--blue)}
+.facts p{max-width:30ch}
+.facts a{margin-top:auto;font-size:15px;color:var(--blue);min-height:44px;display:inline-flex;align-items:center}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#eef5fb}
+.pair>img{width:100%;height:100%;min-height:460px;max-height:720px;object-fit:cover}
+.pair>div{align-self:center;padding:clamp(44px,6vw,96px)}
+.pair>div>*{max-width:520px}
+.pair p{margin:22px 0 30px}
+.pair li{padding:18px 0;border-top:1px solid #17458f55;font-weight:500}
+.pair.flip>img{order:2}.pair.flip>div{justify-self:end;width:100%;max-width:calc(660px + clamp(44px,6vw,96px));padding-left:max(18px,min(5vw,96px))}
+.events{padding:clamp(64px,8vw,120px) var(--pad);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 72px;align-items:end}
+.ribbon{height:105px;background:url(ribbon.svg) center/140px 105px repeat-x}
+.values{padding:clamp(64px,8vw,120px) var(--pad)}
+.values ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:48px}
+.values p{margin-top:8px}
+.contact{background:var(--gold);padding:clamp(64px,8vw,120px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 72px}
+.contact p{margin-top:18px;max-width:40ch}
+.donate{background:var(--blue);color:#fff;padding:clamp(64px,8vw,120px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 72px;align-items:start}
+.donate p{margin-top:18px;max-width:56ch}.donate dl{margin:0}.donate dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:4px 24px;align-items:center;padding:10px 0;border-top:1px solid #ffffff55}
+.donate dt{font-size:16px}.donate dd{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;font-size:clamp(19px,1.9vw,25px);font-weight:600}
+.donate button{min-height:44px;padding:6px 20px;border:1px solid #fff;border-radius:99px;background:none;color:#fff;font:500 15px Geologica,"Segoe UI",Arial,sans-serif;cursor:pointer}.donate button:hover{background:#fff;color:var(--blue)}
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.7;
-            color: var(--text-main);
-            /* Возвращен глубокий и стильный синий градиентный фон */
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%);
-            background-attachment: fixed;
-            margin: 0;
-            padding: 40px 20px;
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.96); /* Белый полупрозрачный блок с эффектом матового стекла */
-            backdrop-filter: blur(10px);
-            padding: 50px 40px;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .logo {
-            max-width: 280px;
-            height: auto;
-            margin-bottom: 20px;
-        }
-
-        .intro-box {
-            background: linear-gradient(135deg, #eff6ff 0%, #fef3c7 100%);
-            border: 1px solid #dbeafe;
-            border-radius: 14px;
-            padding: 25px 30px;
-            margin-bottom: 30px;
-            font-size: 1.1em;
-            color: var(--text-main);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-        }
-
-        /* Стильные карточки с цветными акцентными линиями слева */
-        .section-card {
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 25px 30px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .section-card::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 5px;
-        }
-
-        /* Разные цвета боковых линий для разнообразия */
-        .card-ukraine::before { background-color: #3b82f6; /* Синий */ }
-        .card-local::before { background-color: #10b981; /* Зеленый */ }
-        .card-events::before { background-color: #f59e0b; /* Желтый / Золотой */ }
-
-        .section-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-        }
-
-        h2 {
-            color: var(--primary);
-            font-size: 1.3em;
-            margin-top: 0;
-            margin-bottom: 12px;
-        }
-
-        ul {
-            padding-left: 20px;
-            margin: 0;
-        }
-
-        li {
-            margin-bottom: 8px;
-            color: var(--text-muted);
-        }
-
-        /* Блок официального уведомления и реквизитов в синих оттенках */
-        .trust-info {
-            margin-top: 35px;
-            padding: 25px 30px;
-            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-            border: 1px solid #bfdbfe;
-            border-left: 5px solid var(--primary);
-            border-radius: 14px;
-            font-size: 0.95em;
-            color: #1e3a8a;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-        }
-
-        .trust-info h3 {
-            color: var(--primary);
-            margin-top: 0;
-            margin-bottom: 10px;
-            font-size: 1.15em;
-        }
-
-        .charity-details {
-            background: rgba(255, 255, 255, 0.7);
-            padding: 15px 20px;
-            border-radius: 8px;
-            border: 1px solid #c7d2fe;
-            margin-top: 15px;
-            font-size: 0.9em;
-        }
-
-        .charity-details a {
-            color: var(--primary);
-            font-weight: bold;
-            word-break: break-all;
-        }
-
-        .contacts {
-            margin-top: 35px;
-            padding-top: 25px;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-        }
-
-        .emails-list {
-            margin: 10px 0 15px 0;
-        }
-
-        .email-link {
-            color: var(--primary);
-            font-weight: bold;
-            text-decoration: none;
-            margin: 0 10px;
-        }
-
-        .email-link:hover {
-            text-decoration: underline;
-        }
-
-        .btn-facebook {
-            display: inline-block;
-            background-color: #1877f2;
-            color: white;
-            padding: 12px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: bold;
-            box-shadow: 0 4px 10px rgba(24, 119, 242, 0.3);
-            transition: background-color 0.2s, transform 0.2s;
-        }
-
-        .btn-facebook:hover {
-            background-color: #145dbf;
-            transform: translateY(-2px);
-        }
-
-        footer {
-            margin-top: 35px;
-            font-size: 0.85em;
-            color: #9ca3af;
-            text-align: center;
-        }
-
-        @media (max-width: 600px) {
-            body { padding: 15px 10px; }
-            .container { padding: 25px 15px; }
-        }
-    </style>
+.doc{padding:clamp(48px,6vw,88px) var(--pad)}.doc>*{max-width:70ch}.doc h1{font-size:clamp(36px,4.4vw,56px)}.doc h2{font-size:26px;letter-spacing:-.02em;margin-top:40px}.doc p,.doc ul{margin-top:12px}.doc ul{list-style:disc;padding-left:22px}
+.contact form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;background:#fff;border-radius:12px;padding:clamp(22px,3vw,40px)}
+.contact form p{margin-top:16px}.wide{grid-column:1/-1}.hp{position:absolute;left:-9999px}
+label{display:grid;gap:8px;font-weight:600;font-size:16px}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #7d8ba6;border-radius:8px;background:#fff;color:var(--ink);font:350 16px/1.5 Geologica,"Segoe UI",Arial,sans-serif}
+textarea{resize:vertical}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #4cb8ea;outline-offset:1px;border-color:var(--blue)}
+button.btn{border:0;font:600 17px Geologica,"Segoe UI",Arial,sans-serif;cursor:pointer;background:var(--blue);color:#fff}button.btn:hover{background:var(--deep)}
+#f-status{font-weight:600;max-width:none}#f-status:empty{display:none}button:disabled{opacity:.6;cursor:wait}
+.contact .note{font-size:14px;max-width:56ch}
+.story{padding:clamp(56px,7vw,104px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:center}
+.story img{width:100%;height:auto;border-radius:12px}.story p{margin-top:20px;max-width:52ch}
+.news{padding:0 var(--pad) clamp(64px,8vw,120px)}.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+.top a{font-weight:500;color:var(--blue);min-height:44px;display:inline-flex;align-items:center}
+.news ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px;margin-top:40px}
+.news img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.news .date{margin:18px 0 4px;font-size:15px;color:var(--blue);font-weight:500}.news h3{line-height:1.25;margin-bottom:8px}
+footer{background:var(--deep);color:#fff;font-size:15px;padding:64px var(--pad) 40px}
+footer>div{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr) minmax(0,3fr);gap:36px 64px}
+footer h2{font-size:18px;letter-spacing:0;margin-bottom:12px;line-height:1.3}
+footer li a{display:inline-flex;align-items:center;min-height:40px}
+footer address{font-style:normal;margin:6px 0 10px}
+.copy{margin-top:44px}
+@media(max-width:860px){
+.hero{flex-direction:column;align-items:stretch;padding:52px var(--pad) 0;min-height:0}.hero>div{width:auto;max-width:600px}
+.hero>img{order:2;flex:none;position:static;width:calc(100% + 2*var(--pad));max-width:none;height:300px;margin:36px calc(-1*var(--pad)) 0;object-position:70% center}
+.story,.facts,.pair,.events,.donate,.contact,footer>div{grid-template-columns:minmax(0,1fr)}.facts{gap:40px}
+.pair>img{min-height:0;height:min(80vw,440px)}.pair.flip>img{order:0}.pair>div,.pair.flip>div{padding:48px var(--pad) 64px;justify-self:start}
+.values ul,.news ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.donate dl div{grid-template-columns:minmax(0,1fr)}.news ul,.contact form{grid-template-columns:minmax(0,1fr)}nav a:not(.btn){display:none}.values ul{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <img src="Rotary Logo.png" alt="Ukrainian Rotary Impact Club of Rutland Logo" class="logo">
-        </div>
-
-        <!-- Приветственный блок с мягким цветным градиентом -->
-        <div class="intro-box">
-            We are the <strong>Ukrainian Rotary Impact Club of Rutland</strong>, a vibrant community initiative driven by Ukrainians in the UK. We believe in the power of unity, mutual support, and active compassion that knows no borders.
-        </div>
-
-        <div class="section-card card-ukraine">
-            <h2>🇺🇦 Supporting Ukraine</h2>
-            <p>Our hearts remain deeply connected to our homeland. We stand with Ukraine by organizing targeted humanitarian aid, including:</p>
-            <ul>
-                <li>Collecting and delivering essential mobility equipment directly where it is most needed.</li>
-                <li>Providing continuous support and care to an orphanage in Ukraine, helping vulnerable children through difficult times.</li>
-            </ul>
-        </div>
-
-        <div class="section-card card-local">
-            <h2>🇬🇧 Giving Back to Our Local Community in the UK</h2>
-            <p>We are profoundly grateful to the UK and the Rutland community for welcoming us. To give back and strengthen our shared home, we proudly support local initiatives:</p>
-            <ul>
-                <li>Donating to local food banks to help families facing hardship.</li>
-                <li>Supporting First Responders who keep our community safe.</li>
-            </ul>
-        </div>
-
-        <div class="section-card card-events">
-            <h2>🕊️ Bringing People Together</h2>
-            <p>To fund these causes and foster strong, lasting bonds between Ukrainians and locals, we host vibrant community events, including charity concerts and fairs. Through culture, connection, and shared action, we build a better future together.</p>
-        </div>
-
-        <div class="trust-info">
-            <h3>Official Affiliation Notice & Registration Details</h3>
-            <p>The <strong>Ukrainian Rotary Impact Club of Rutland</strong> operates as an impact club under the umbrella of the Rutland Rotary Club, utilizing the <strong>Rotary Club Of Rutland Trust Fund</strong> for administrative, financial, and legal registration purposes. This domain (<strong>uarotaryinuk.org</strong>) is used exclusively by the Ukrainian Rotary Impact Club of Rutland.</p>
-            
-            <div class="charity-details">
-                <p style="margin: 0 0 8px 0;"><strong>Registered Charity Details:</strong></p>
-                <p style="margin: 0 0 4px 0;"><strong>Charity Number:</strong> 1038138</p>
-                <p style="margin: 0 0 8px 0;"><strong>Registered Address:</strong><br>ROBIN'S ROUND<br>14 SUMMERFIELD<br>OAKHAM<br>LE15 6PZ</p>
-                <p style="margin: 0;"><strong>Official Charity Commission Record:</strong><br>
-                    <a href="https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/1038138/contact-information?_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_organisationNumber=1038138" target="_blank">View Rotary Club Of Rutland Trust Fund on UK Charity Register</a>
-                </p>
-            </div>
-        </div>
-
-        <div class="contacts">
-            <p><strong>Get in Touch:</strong></p>
-            <div class="emails-list">
-                <a href="mailto:office@uarotaryinuk.org" class="email-link">office@uarotaryinuk.org</a> | 
-                <a href="mailto:uarotaryinuk@gmail.com" class="email-link">uarotaryinuk@gmail.com</a>
-            </div>
-            <p style="margin-top: 15px;">
-                <a href="https://www.facebook.com/profile.php?id=61568504140083" target="_blank" class="btn-facebook">Visit our Facebook Page</a>
-            </p>
-        </div>
-
-        <footer>
-            <p>&copy; 2026 Ukrainian Rotary Impact Club of Rutland. All rights reserved.</p>
-        </footer>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<header><img src="logo.png" width="1100" height="310" alt="Ukrainian Rotary Impact Club of Rutland"><nav aria-label="Main"><a href="#work">What we do</a><a href="#news">News</a><a href="#donate">Donate</a><a class="btn" href="#contact">Contact us</a></nav></header>
+<main id="main">
+<section class="hero"><img src="hero.svg" alt=""><div><h1>From Rutland, with Ukraine</h1><p>We are Ukrainians in the UK, working together as a Rotary club. We send practical help to Ukraine and give back to the community that welcomed us.</p><div class="row"><a class="btn" href="#contact">Get in touch</a><a href="https://www.facebook.com/profile.php?id=61568504140083">Follow us on Facebook</a></div></div></section>
+<section class="story"><img src="club.jpg" width="1362" height="826" alt="Club members and guests at the second anniversary celebration in Uppingham"><div><h2>One wonderful community</h2><p>Our story began in 2022 with a small Ukrainian children’s club at Oakham Fire Station. In November 2024 we founded our Rotary club, with a simple wish: to give something back to the community that welcomed us, and to keep supporting those in need in Ukraine.</p><p>We are volunteers. We work alongside our mother club, the Rotary Club of Rutland, and many local organisations and friends.</p></div></section>
+<ul class="facts"><li><strong>2024</strong><p>The year we launched, reported as the first Ukrainian Rotary club in the UK</p><a href="https://www.lincsonline.co.uk/rutland/news/we-are-ready-to-help-not-just-ask-for-help-9390551">LincsOnline, November 2024</a></li><li><strong>6</strong><p>Ambulances of medical supplies and mobility equipment sent to Ukraine by August 2025</p><a href="https://oakham.nub.news/news/local-news/rutlands-ukrainian-rotary-club-to-undertake-abseil-to-deliver-mobility-aids-to-those-affected-by-the-war-268885">Oakham Nub News, August 2025</a></li><li><strong>£1,000</strong><p>Raised by one charity concert for Rutland Community First Responders</p><a href="https://oakham.nub.news/news/local-news/ukrainian-rotary-club-charity-concert-raises-ps1000-for-rutland-community-first-responders-262775">Oakham Nub News, June 2025</a></li></ul>
+<div id="work">
+<section class="pair"><img src="wheat.svg" alt="Ears of wheat in a cross-stitch pattern"><div><h2>Supporting Ukraine</h2><p>Our hearts remain deeply connected to our homeland, and we organise targeted humanitarian aid.</p><ul><li>We collect wheelchairs, hoists and crutches and deliver them directly to where they are most needed.</li><li>We support a children’s home in the Zhytomyr region. In late 2026 we funded 120 litres of fuel for its generator and sent the children Christmas gifts.</li></ul></div></section>
+<section class="pair flip"><img src="horseshoe.svg" alt="A horseshoe, the emblem of Rutland, in a cross-stitch pattern"><div><h2>Giving back in Rutland</h2><p>We are profoundly grateful to the UK and the Rutland community for welcoming us, and we support local initiatives in return.</p><ul><li>We donate to Rutland Foodbank to help families facing hardship.</li><li>We support the First Responders who keep our community safe.</li></ul></div></section>
+</div>
+<section class="events"><h2>Concerts, fairs and Ukrainian honey cake</h2><p>We fund our work through community events. Look for our bake stall at local concerts and markets, such as the Rutland Fairtrade Christmas Market at Oakham Castle. Every purchase supports our projects.</p></section>
+<section class="news" id="news"><div class="top"><h2>Latest news</h2><a href="https://www.facebook.com/profile.php?id=61568504140083">See more on Facebook</a></div><ul><li><img src="news-charter-night.jpg" alt="Five singers in embroidered Ukrainian blouses performing on stage" width="712" height="820" loading="lazy"><p class="date">14 November 2026</p><h3>Our second anniversary</h3><p>We celebrated Charter Night at Uppingham Town Hall with Ukrainian food, music and dancing. The Lord-Lieutenant and the High Sheriff of Rutland joined us.</p></li><li><img src="news-foodbank.jpg" alt="Two people beside crates of hot chocolate, biscuits and food at the food bank" width="712" height="820" loading="lazy"><p class="date">November 2026</p><h3>Christmas support for Rutland Foodbank</h3><p>We gave food and treats for local families to the Rutland Foodbank Christmas appeal.</p></li><li><img src="news-independence-day.jpg" alt="A crowd holding a very large Ukrainian flag in Peterborough" width="712" height="820" loading="lazy"><p class="date">30 August 2026</p><h3>Ukraine’s Independence Day</h3><p>We joined the Ukrainian community in Peterborough to celebrate our home, culture and language.</p></li><li><img src="news-equipment.jpg" alt="Two volunteers with a row of walking frames" width="712" height="820" loading="lazy"><p class="date">July 2026</p><h3>Preparing equipment for Ukraine</h3><p>Children and adults worked side by side to sort, clean and prepare wheelchairs, crutches and other mobility equipment.</p></li></ul></section>
+<div class="ribbon"></div>
+<section class="values" id="values"><h2>In unity, strength</h2><ul><li><h3>Teamwork</h3><p>We work together as a team.</p></li><li><h3>Mutual help</h3><p>We support one another, with respect.</p></li><li><h3>Diversity</h3><p>We value difference and treat everyone equally.</p></li><li><h3>Real impact</h3><p>We commit to work that makes a difference.</p></li></ul></section>
+<section class="donate" id="donate"><div><h2>Support our work</h2><p>You can donate any amount by bank transfer. Your gift goes to the Rotary Club of Rutland Trust Fund, registered charity 1038138. Please use the reference so that it reaches our Ukraine projects.</p></div>
+<div><dl><div><dt>Account name</dt><dd>Rotary Club of Rutland Trust Fund</dd></div><div><dt>Sort code</dt><dd>40-35-21</dd></div><div><dt>Account number</dt><dd>71404954</dd></div><div><dt>Reference</dt><dd>Ukraine</dd></div></dl></div></section>
+<section class="contact" id="contact"><div><h2>Get in touch</h2><p>Do you have an unused wheelchair, hoist or crutches? They can be repaired and sent to people who need them. Write to us to donate, to volunteer or to hear about our next event.</p><p>You can also email us directly:<br><a href="mailto:uarotaryinuk@gmail.com">uarotaryinuk@gmail.com</a></p></div>
+<form id="enquiry" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="c54aaae7-654e-4799-bd2a-fe947764cb94"><input type="hidden" name="subject" value="Website enquiry"><input type="hidden" name="from_name" value="Rotary club website"><input class="hp" type="checkbox" name="botcheck" id="f-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label for="f-name">Your name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+<label for="f-email">Your email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+<label class="wide" for="f-topic">What is it about?<select id="f-topic" name="topic"><option>Donating mobility equipment</option><option>Volunteering or joining the club</option><option>Events</option><option>Something else</option></select></label>
+<label class="wide" for="f-message">Your message<textarea id="f-message" name="message" rows="5" required></textarea></label>
+<div class="wide"><button class="btn" type="submit">Send enquiry</button><p id="f-status" role="status"></p><p class="note">We use your details only to deal with your enquiry. See our <a href="privacy.html">privacy policy</a>.</p></div>
+</form></section>
+</main>
+<footer><div><section><h2>Affiliation</h2><p>The Ukrainian Rotary Impact Club of Rutland operates as an impact club under the umbrella of the Rutland Rotary Club, using the Rotary Club of Rutland Trust Fund for administrative, financial and legal registration purposes. The domain uarotaryinuk.org is used exclusively by the Ukrainian Rotary Impact Club of Rutland.</p></section>
+<section><h2>Registered charity 1038138</h2><p>Rotary Club of Rutland Trust Fund</p><address>Robin's Round, 14 Summerfield, Oakham, LE15&nbsp;6PZ</address></section>
+<section><h2>Links</h2><ul><li><a href="https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/1038138">Charity Commission record</a></li><li><a href="https://rotary-ribi.org/districts/page.php?PgID=961149&amp;DistrictNo=1070">Rotary District 1070</a></li><li><a href="https://www.facebook.com/profile.php?id=61568504140083">Facebook</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></section></div>
+<p class="copy">© 2026 Ukrainian Rotary Impact Club of Rutland. All rights reserved.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+$('enquiry').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.target,button=form.querySelector('button'),status=$('f-status');
+  const data=new FormData(form);
+  data.set('subject','Website enquiry: '+$('f-topic').value);
+  button.disabled=true;status.textContent='Sending your message.';
+  try{
+    const reply=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:data});
+    const result=await reply.json();
+    if(!reply.ok||!result.success)throw 0;
+    form.reset();status.textContent='Thank you. Your message has been sent, and we will reply by email.';
+  }catch{
+    status.textContent='Your message was not sent. Please try again, or email us at uarotaryinuk@gmail.com.';
+  }
+  button.disabled=false;
+});
+for(const d of document.querySelectorAll('.donate dd')){
+  const text=d.textContent,b=document.createElement('button');
+  b.type='button';b.textContent='Copy';b.setAttribute('aria-label','Copy '+text);
+  b.onclick=()=>navigator.clipboard.writeText(text).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1800)},()=>{b.textContent='Select and copy'});
+  d.append(b);
+}
+}
+</script>
 </body>
 </html>
