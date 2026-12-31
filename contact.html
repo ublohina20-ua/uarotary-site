@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Ukrainian Rotary Impact Club of Rutland</title>
+<meta name="description" content="Contact the Ukrainian Rotary Impact Club of Rutland to donate mobility equipment, volunteer or ask about events.">
+<link rel="canonical" href="https://uarotaryinuk.org/contact.html">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="site.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uarotaryinuk.org/contact.html">
+<meta property="og:title" content="Contact | Ukrainian Rotary Impact Club of Rutland">
+<meta property="og:description" content="Contact the Ukrainian Rotary Impact Club of Rutland to donate mobility equipment, volunteer or ask about events.">
+<meta property="og:image" content="https://uarotaryinuk.org/share.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="index.html"><img src="logo.png" width="1100" height="310" alt="Ukrainian Rotary Impact Club of Rutland, home page"></a><nav aria-label="Main"><a href="about.html">About</a><a href="work.html">Our work</a><a href="news.html">News</a><a href="donate.html">Donate</a><a class=btn href="contact.html" aria-current=page>Contact</a></nav></header>
+<main id="main"><section class="contact"><div><h1>Get in touch</h1><p>Do you have an unused wheelchair, hoist or crutches? They can be repaired and sent to people who need them. Write to us to donate, to volunteer or to hear about our next event.</p><p>You can also email us directly:<br><a href="mailto:office@uarotaryinuk.org">office@uarotaryinuk.org</a></p><p>Our funds are administered by:<br>Rotary Club of Rutland Trust Fund<br>Robin’s Round, 14 Summerfield, Oakham, LE15&nbsp;6PZ</p></div>
+<form id="enquiry" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="c54aaae7-654e-4799-bd2a-fe947764cb94"><input type="hidden" name="subject" value="Website enquiry"><input type="hidden" name="from_name" value="Rotary club website"><input class="hp" type="checkbox" name="botcheck" id="f-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label for="f-name">Your name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+<label for="f-email">Your email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+<label class="wide" for="f-topic">What is it about?<select id="f-topic" name="topic"><option>Donating mobility equipment</option><option>Volunteering or joining the club</option><option>Events</option><option>Something else</option></select></label>
+<label class="wide" for="f-message">Your message<textarea id="f-message" name="message" rows="5" required></textarea></label>
+<div class="wide"><div id="f-captcha"></div><button class="btn" type="submit">Send enquiry</button><p id="f-status" role="status"></p><p class="note">We use your details only to deal with your enquiry. See our <a href="privacy.html">privacy policy</a>. This form is protected by hCaptcha, and its <a href="https://www.hcaptcha.com/privacy">privacy policy</a> and <a href="https://www.hcaptcha.com/terms">terms</a> apply.</p></div>
+</form></section></main>
+<footer><div><section><h2>Affiliation</h2><p>The Ukrainian Rotary Impact Club of Rutland operates as an impact club under the umbrella of the Rotary Club of Rutland, using the Rotary Club of Rutland Trust Fund for administrative, financial and legal registration purposes. The domain uarotaryinuk.org is used exclusively by the Ukrainian Rotary Impact Club of Rutland.</p></section>
+<section><h2>Registered charity 1038138</h2><p>Rotary Club of Rutland Trust Fund</p><address>Robin's Round, 14 Summerfield, Oakham, LE15&nbsp;6PZ</address></section>
+<section><h2>Links</h2><ul><li><a href="https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/1038138">Charity Commission record</a></li><li><a href="https://rotary-ribi.org/districts/page.php?PgID=961149&amp;DistrictNo=1070">Rotary District 1070</a></li><li><a href="https://www.facebook.com/profile.php?id=61568504140083">Facebook</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></section></div>
+<p class="copy">© 2026 Ukrainian Rotary Impact Club of Rutland. All rights reserved.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+// The spam check loads only when a visitor starts to use the form.
+let captcha=null,asked=false;
+window.captchaReady=()=>{
+  captcha=hcaptcha.render('f-captcha',{sitekey:'50b2fe65-b00b-4b9e-ad62-3ba471098be2',size:$('f-captcha').clientWidth<303?'compact':'normal'});
+};
+const loadCaptcha=()=>{
+  if(asked)return;
+  asked=true;
+  const s=document.createElement('script');
+  s.src='https://js.hcaptcha.com/1/api.js?render=explicit&onload=captchaReady&recaptchacompat=off';
+  s.onerror=()=>{asked=false};
+  document.head.append(s);
+};
+$('enquiry').addEventListener('focusin',loadCaptcha);
+$('enquiry').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.target,button=form.querySelector('.btn'),status=$('f-status');
+  if(captcha===null){
+    loadCaptcha();
+    status.textContent='The spam check is still loading. Please try again in a moment, or email us at office@uarotaryinuk.org.';
+    return;
+  }
+  if(!hcaptcha.getResponse(captcha)){
+    status.textContent='Please tick the "I am human" box, then send your message.';
+    return;
+  }
+  const data=new FormData(form);
+  data.set('subject','Website enquiry: '+$('f-topic').value);
+  data.set('h-captcha-response',hcaptcha.getResponse(captcha));
+  button.disabled=true;status.textContent='Sending your message.';
+  try{
+    const reply=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:data});
+    const result=await reply.json();
+    if(!reply.ok||!result.success)throw 0;
+    form.reset();status.textContent='Thank you. Your message has been sent, and we will reply by email.';
+  }catch{
+    status.textContent='Your message was not sent. Please try again, or email us at office@uarotaryinuk.org.';
+  }
+  hcaptcha.reset(captcha);
+  button.disabled=false;
+});
+}
+</script>
+</body>
+</html>
