@@ -72,7 +72,7 @@ label{display:grid;gap:8px;font-weight:600;font-size:16px}
 input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #7d8ba6;border-radius:8px;background:#fff;color:var(--ink);font:350 16px/1.5 Geologica,"Segoe UI",Arial,sans-serif}
 textarea{resize:vertical}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #4cb8ea;outline-offset:1px;border-color:var(--blue)}
 button.btn{border:0;font:600 17px Geologica,"Segoe UI",Arial,sans-serif;cursor:pointer;background:var(--blue);color:#fff}button.btn:hover{background:var(--deep)}
-#f-status{font-weight:600;max-width:none}#f-status:empty{display:none}button:disabled{opacity:.6;cursor:wait}
+#f-captcha:not(:empty){margin-bottom:18px}#f-status{font-weight:600;max-width:none}#f-status:empty{display:none}button:disabled{opacity:.6;cursor:wait}
 .contact .note{font-size:14px;max-width:56ch}
 .story{padding:clamp(56px,7vw,104px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:center}
 .story img{width:100%;height:auto;border-radius:12px}.story p{margin-top:20px;max-width:52ch}
@@ -121,7 +121,7 @@ footer address{font-style:normal;margin:6px 0 10px}
 <label for="f-email">Your email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
 <label class="wide" for="f-topic">What is it about?<select id="f-topic" name="topic"><option>Donating mobility equipment</option><option>Volunteering or joining the club</option><option>Events</option><option>Something else</option></select></label>
 <label class="wide" for="f-message">Your message<textarea id="f-message" name="message" rows="5" required></textarea></label>
-<div class="wide"><button class="btn" type="submit">Send enquiry</button><p id="f-status" role="status"></p><p class="note">We use your details only to deal with your enquiry. See our <a href="privacy.html">privacy policy</a>.</p></div>
+<div class="wide"><div id="f-captcha"></div><button class="btn" type="submit">Send enquiry</button><p id="f-status" role="status"></p><p class="note">We use your details only to deal with your enquiry. See our <a href="privacy.html">privacy policy</a>. This form is protected by hCaptcha, and its <a href="https://www.hcaptcha.com/privacy">privacy policy</a> and <a href="https://www.hcaptcha.com/terms">terms</a> apply.</p></div>
 </form></section>
 </main>
 <footer><div><section><h2>Affiliation</h2><p>The Ukrainian Rotary Impact Club of Rutland operates as an impact club under the umbrella of the Rutland Rotary Club, using the Rotary Club of Rutland Trust Fund for administrative, financial and legal registration purposes. The domain uarotaryinuk.org is used exclusively by the Ukrainian Rotary Impact Club of Rutland.</p></section>
@@ -131,11 +131,35 @@ footer address{font-style:normal;margin:6px 0 10px}
 <script>
 {
 const $=i=>document.getElementById(i);
+// The spam check loads only when a visitor starts to use the form.
+let captcha=null,asked=false;
+window.captchaReady=()=>{
+  captcha=hcaptcha.render('f-captcha',{sitekey:'50b2fe65-b00b-4b9e-ad62-3ba471098be2',size:$('f-captcha').clientWidth<303?'compact':'normal'});
+};
+const loadCaptcha=()=>{
+  if(asked)return;
+  asked=true;
+  const s=document.createElement('script');
+  s.src='https://js.hcaptcha.com/1/api.js?render=explicit&onload=captchaReady&recaptchacompat=off';
+  s.onerror=()=>{asked=false};
+  document.head.append(s);
+};
+$('enquiry').addEventListener('focusin',loadCaptcha);
 $('enquiry').addEventListener('submit',async e=>{
   e.preventDefault();
-  const form=e.target,button=form.querySelector('button'),status=$('f-status');
+  const form=e.target,button=form.querySelector('.btn'),status=$('f-status');
+  if(captcha===null){
+    loadCaptcha();
+    status.textContent='The spam check is still loading. Please try again in a moment, or email us at uarotaryinuk@gmail.com.';
+    return;
+  }
+  if(!hcaptcha.getResponse(captcha)){
+    status.textContent='Please tick the "I am human" box, then send your message.';
+    return;
+  }
   const data=new FormData(form);
   data.set('subject','Website enquiry: '+$('f-topic').value);
+  data.set('h-captcha-response',hcaptcha.getResponse(captcha));
   button.disabled=true;status.textContent='Sending your message.';
   try{
     const reply=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:data});
@@ -145,6 +169,7 @@ $('enquiry').addEventListener('submit',async e=>{
   }catch{
     status.textContent='Your message was not sent. Please try again, or email us at uarotaryinuk@gmail.com.';
   }
+  hcaptcha.reset(captcha);
   button.disabled=false;
 });
 for(const d of document.querySelectorAll('.donate dd')){
